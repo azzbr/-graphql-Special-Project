@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GraphQL Profile</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ============================================ -->
+    <!-- LOGIN SECTION -->
+    <!-- ============================================ -->
+    <div id="login-section" class="section active">
+        <div class="login-container">
+            <h1>Login</h1>
+            <form id="login-form">
+                <input type="text" id="username" placeholder="Username or Email" required>
+                <input type="password" id="password" placeholder="Password" required>
+                <button type="submit">Login</button>
+                <p id="login-error" class="error"></p>
+            </form>
+        </div>
+    </div>
+
+    <!-- ============================================ -->
+    <!-- MAIN APP -->
+    <!-- ============================================ -->
+    <div id="app" class="hidden">
+
+        <!-- TOP NAVIGATION BAR -->
+        <nav id="navbar">
+            <h2>GraphQL Profile</h2>
+            <div class="nav-links">
+                <!-- data-link attribute tells router to intercept clicks -->
+                <a href="/page1" class="nav-link" data-link>Profile</a>
+                <a href="/page2" class="nav-link" data-link>Statistics</a>
+                <a href="/page3" class="nav-link" data-link>Projects</a>
+                <button id="logout-btn" class="logout-btn">Logout</button>
+            </div>
+        </nav>
+
+        <!-- ============================================ -->
+        <!-- PAGE 1: PROFILE -->
+        <!-- ============================================ -->
+        <section id="profile-section" class="page-section hidden">
+            <h1>User Profile</h1>
+            <div class="profile-grid">
+                <div class="card">
+                    <h3>Basic Information</h3>
+                    <p><strong>ID:</strong> <span id="user-id">-</span></p>
+                    <p><strong>Username:</strong> <span id="user-login">-</span></p>
+                    <p><strong>Email:</strong> <span id="user-email">-</span></p>
+                    <p><strong>Name:</strong> <span id="user-name">-</span></p>
+                    <p><strong>Campus:</strong> <span id="user-campus">-</span></p>
+                    <p><strong>Level:</strong> <span id="user-level">-</span></p>
+                </div>
+
+                <div class="card">
+                    <h3>Progress</h3>
+                    <p><strong>Total XP:</strong> <span id="user-xp">-</span> KB</p>
+                </div>
+
+                <div class="card">
+                    <h3>Audit Information</h3>
+                    <p><strong>Ratio:</strong> <span id="audit-ratio">-</span></p>
+                    <p><strong>Done:</strong> <span id="audit-done">-</span> MB</p>
+                    <p><strong>Received:</strong> <span id="audit-received">-</span> MB</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- PAGE 2: STATISTICS -->
+        <!-- ============================================ -->
+        <section id="graphs-section" class="page-section hidden">
+            <h1>Statistics & Graphs</h1>
+
+            <div class="stats-grid">
+                <div class="card">
+                    <h3>XP Over Time</h3>
+                    <div id="xp-chart"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Pass/Fail Ratio</h3>
+                    <div id="passfail-chart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================ -->
+        <!-- PAGE 3: PROJECTS -->
+        <!-- ============================================ -->
+        <section id="projects-section" class="page-section hidden">
+            <h1>Projects & Achievements</h1>
+
+            <div class="projects-grid">
+                <div class="card">
+                    <h3>Projects Overview</h3>
+                    <div id="projects-table"></div>
+                </div>
+
+                <div class="card">
+                    <h3>Skills</h3>
+                    <div id="skills-chart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading indicator -->
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Loading...</p>
+        </div>
+    </div>
+
+    <!-- Load JavaScript - ORDER MATTERS! -->
+    <script src="js/auth.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/queries.js"></script>
+    <script src="js/charts.js"></script>
+    <script src="js/page1.js"></script>
+    <script src="js/page2.js"></script>
+    <script src="js/page3.js"></script>
+    <script src="js/router.js"></script>
+
+    <!-- Initialize router when DOM is ready -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            console.log('🎯 DOM loaded, initializing router...');
+            initRouter();
+        });
+    </script>
+</body>
+</html>
