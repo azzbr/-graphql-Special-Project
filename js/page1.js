@@ -81,7 +81,7 @@ function displayProfileData(user, userWithAudit, totalXP) {
 
     // Format XP to KB (divide by 1000)
     const xpInKB = (totalXP / 1000).toFixed(2);
-    setElementText('user-xp', `${xpInKB} KB`);
+    setElementText('user-xp', xpInKB);
 
     // Audit Information Section
     const auditRatio = userWithAudit.auditRatio || 0;
@@ -91,8 +91,8 @@ function displayProfileData(user, userWithAudit, totalXP) {
     const auditDone = ((userWithAudit.totalUp || 0) / 1000000).toFixed(2);
     const auditReceived = ((userWithAudit.totalDown || 0) / 1000000).toFixed(2);
 
-    setElementText('audit-done', `${auditDone} MB`);
-    setElementText('audit-received', `${auditReceived} MB`);
+    setElementText('audit-done', auditDone);
+    setElementText('audit-received', auditReceived);
 
     console.log('✅ Profile data displayed successfully');
 }

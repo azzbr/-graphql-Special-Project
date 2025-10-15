@@ -119,7 +119,7 @@ const GET_SKILLS = `
         userId: { _eq: $userId }
         type: { _like: "skill_%" }
       }
-      order_by: { amount: desc }
+      order_by: [{ type: asc }, { amount: desc }]
       distinct_on: [type]
     ) {
       type
