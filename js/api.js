@@ -1,6 +1,6 @@
 /**
  * GraphQL API Client
- * Handles all GrraphQL requests with JWT authentication
+ * Handles all GraphQL requests with JWT authentication
  */
 
 // GraphQL endpoint
