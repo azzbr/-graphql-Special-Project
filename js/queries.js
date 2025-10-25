@@ -42,7 +42,7 @@ const GET_USER_WITH_AUDIT = `
 
 
 // ============================================
-// QUERY WITH ARGUMENTS - Get all XP transactions
+// QUERY WITH ARGUMENTS - Get all XP transactions (only projects and piscine)
 // Used for charts and project history
 // ============================================
 const GET_XP_TRANSACTIONS = `
@@ -51,6 +51,7 @@ const GET_XP_TRANSACTIONS = `
       where: {
         userId: { _eq: $userId }
         type: { _eq: "xp" }
+        object: { type: { _in: ["project", "piscine"] } }
       }
       order_by: { createdAt: asc }
     ) {
@@ -67,7 +68,7 @@ const GET_XP_TRANSACTIONS = `
 `;
 
 // ============================================
-// AGGREGATE QUERY - Get total XP sum
+// AGGREGATE QUERY - Get total XP sum (only projects and piscine)
 // ============================================
 const GET_XP_AGGREGATE = `
   query GetTotalXP($userId: Int!) {
@@ -75,6 +76,7 @@ const GET_XP_AGGREGATE = `
       where: {
         userId: { _eq: $userId }
         type: { _eq: "xp" }
+        object: { type: { _in: ["project", "piscine"] } }
       }
     ) {
       aggregate {
