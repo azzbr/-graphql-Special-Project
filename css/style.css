@@ -4,14 +4,28 @@
 
 
 /* ============================================ */
-/* UTILITY CLASSES */
+/* CARDS & GRIDS */
 /* ============================================ */
-.hidden {
-    display: none !important;
+
+.profile-grid, .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
 }
 
-.active {
-    display: block;
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2rem;
+    margin-top: 2rem;
+    justify-items: center;
+    width: 100%;
+}
+
+.projects-grid .card {
+    width: 100%;
+    max-width: 1200px;
 }
 
 /* ============================================ */
@@ -239,7 +253,7 @@ body {
    CARDS & GRIDS
    ============================================ */
 
-.profile-grid, .stats-grid, .projects-grid {
+.profile-grid, .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
     gap: 2rem;
@@ -262,6 +276,34 @@ body {
 
 .card p {
     margin-bottom: 0.75rem;
+}
+
+.card table {
+    width: 100%;
+    margin: 0 auto;
+    text-align: left;
+    border-collapse: collapse;
+}
+
+.card th, .card td {
+    padding: 12px 8px;
+    border-bottom: 1px solid var(--border);
+}
+
+.card th {
+    font-weight: 600;
+    background: var(--background);
+    color: var(--text-primary);
+}
+
+.card th:first-child,
+.card td:first-child {
+    padding-left: 16px;
+}
+
+.card th:last-child,
+.card td:last-child {
+    padding-right: 16px;
 }
 
 /* ============================================

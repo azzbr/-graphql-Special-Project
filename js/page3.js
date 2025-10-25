@@ -32,20 +32,36 @@ async function loadProjectsPage() {
         const projects = projectsData.transaction;
         console.log('✅ Projects received:', projects.length);
 
-        // Step 3: Fetch pass/fail statistics
-        console.log('3️⃣ Calculating pass/fail statistics...');
-        const passFailStats = calculatePassFailStats(projects);
-        console.log('✅ Pass/Fail stats:', passFailStats);
-
         // Display data
         displayProjectsTable(projects);
-        displayPassFailChart(passFailStats);
 
         console.log('✅ Projects page loaded successfully!');
 
     } catch (error) {
         console.error('❌ Error loading projects:', error);
-        displayProjectsError(error);
+        const errorMessage = handleApiError(error);
+
+        const container = document.getElementById('projects-table');
+        if (container) {
+            container.innerHTML = `
+                <div style="color: var(--error); text-align: center; padding: 40px;">
+                    <p style="font-size: 1.5rem; margin-bottom: 15px;">⚠️ Error Loading Projects</p>
+                    <p style="margin-bottom: 20px;">${errorMessage}</p>
+                    <button onclick="loadProjectsPage()" style="
+                        padding: 12px 24px;
+                        background: var(--primary-color);
+                        color: white;
+                        border: none;
+                        border-radius: 8px;
+                        cursor: pointer;
+                        font-size: 1rem;
+                        font-weight: 600;
+                    ">
+                        Retry
+                    </button>
+                </div>
+            `;
+        }
     }
 }
 
@@ -77,20 +93,29 @@ function displayProjectsTable(projects) {
         (a, b) => new Date(b.createdAt) - new Date(a.createdAt)
     );
 
-    // Create table HTML
+    // Create table HTML with responsive wrapper
     let tableHTML = `
-        <table>
-            <thead>
-                <tr>
-                    <th>#</th>
-                    <th>Project Name</th>
-                    <th>XP Earned</th>
-                    <th>Type</th>
-                    <th>Date Completed</th>
-                    <th>Status</th>
-                </tr>
-            </thead>
-            <tbody>
+        <div style="
+            width: 100%;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+        ">
+            <table style="
+                width: 100%;
+                min-width: 800px;
+                white-space: nowrap;
+            ">
+                <thead>
+                    <tr>
+                        <th style="min-width: 50px; text-align: center;">#</th>
+                        <th style="min-width: 200px; text-align: left;">Project Name</th>
+                        <th style="min-width: 100px; text-align: center;">XP Earned</th>
+                        <th style="min-width: 80px; text-align: center;">Type</th>
+                        <th style="min-width: 150px; text-align: center;">Date Completed</th>
+                        <th style="min-width: 100px; text-align: center;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
     `;
 
     sortedProjects.forEach((project, index) => {
@@ -141,7 +166,8 @@ function displayProjectsTable(projects) {
             background: var(--background);
             border-radius: 8px;
             display: flex;
-            justify-content: space-around;
+            justify-content: center;
+            gap: 40px;
             text-align: center;
         ">
             <div>
@@ -156,12 +182,6 @@ function displayProjectsTable(projects) {
                     ${(totalXP / 1000).toFixed(2)} KB
                 </p>
             </div>
-            <div>
-                <p style="color: var(--text-secondary); font-size: 0.9rem;">Average XP</p>
-                <p style="font-size: 1.5rem; font-weight: 700; color: var(--primary-color);">
-                    ${(totalXP / sortedProjects.length / 1000).toFixed(2)} KB
-                </p>
-            </div>
         </div>
     `;
 
@@ -170,94 +190,7 @@ function displayProjectsTable(projects) {
     console.log('✅ Projects table displayed');
 }
 
-/**
- * Calculate pass/fail statistics
- * @param {Array} projects - Array of project objects
- * @returns {object} - Pass/fail statistics
- */
-function calculatePassFailStats(projects) {
-    if (!projects || projects.length === 0) {
-        return { passed: 0, failed: 0, total: 0 };
-    }
 
-    // Count projects with positive XP as passed
-    const passed = projects.filter(p => p.amount > 0).length;
-    const failed = projects.filter(p => p.amount <= 0).length;
-    const total = projects.length;
-
-    return {
-        passed,
-        failed,
-        total,
-        passRate: total > 0 ? ((passed / total) * 100).toFixed(1) : 0
-    };
-}
-
-/**
- * Display pass/fail pie chart
- * @param {object} stats - Pass/fail statistics
- */
-function displayPassFailChart(stats) {
-    console.log('🥧 Displaying pass/fail chart...');
-
-    if (stats.total === 0) {
-        const container = document.getElementById('passfail-chart');
-        if (container) {
-            container.innerHTML = `
-                <div style="
-                    display: flex;
-                    flex-direction: column;
-                    align-items: center;
-                    justify-content: center;
-                    height: 100%;
-                    color: var(--text-secondary);
-                    padding: 40px;
-                ">
-                    <p style="font-size: 3rem; margin-bottom: 10px;">📊</p>
-                    <p style="font-size: 1.1rem;">No project data available</p>
-                </div>
-            `;
-        }
-        return;
-    }
-
-    // Create pie chart
-    createPieChart(stats, 'passfail-chart');
-    console.log('✅ Pass/fail chart displayed');
-}
-
-/**
- * Display error message on projects page
- * @param {Error} error - Error object
- */
-function displayProjectsError(error) {
-    const errorMessage = handleApiError(error);
-
-    const errorHTML = `
-        <div style="color: var(--error); text-align: center; padding: 40px;">
-            <p style="font-size: 1.5rem; margin-bottom: 15px;">⚠️ Error Loading Projects</p>
-            <p style="margin-bottom: 20px;">${errorMessage}</p>
-            <button onclick="loadProjectsPage()" style="
-                padding: 12px 24px;
-                background: var(--primary-color);
-                color: white;
-                border: none;
-                border-radius: 8px;
-                cursor: pointer;
-                font-size: 1rem;
-                font-weight: 600;
-            ">
-                Retry
-            </button>
-        </div>
-    `;
-
-    const tableContainer = document.getElementById('projects-table');
-    const chartContainer = document.getElementById('passfail-chart');
-
-    if (tableContainer) tableContainer.innerHTML = errorHTML;
-    if (chartContainer) chartContainer.innerHTML = errorHTML;
-}
 
 /**
  * Format date to readable string
