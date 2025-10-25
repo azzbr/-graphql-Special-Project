@@ -149,53 +149,9 @@ function calculateLevel(xp) {
     return level;
 }
 
-/**
- * Format number with thousand separators
- * @param {number} num - Number to format
- * @returns {string} - Formatted number
- */
-function formatNumber(num) {
-    return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-}
 
-/**
- * Calculate percentage
- * @param {number} value - Current value
- * @param {number} total - Total value
- * @returns {number} - Percentage (0-100)
- */
-function calculatePercentage(value, total) {
-    if (total === 0) return 0;
-    return Math.round((value / total) * 100);
-}
-
-/**
- * Get audit ratio status message
- * @param {number} ratio - Audit ratio
- * @returns {string} - Status message
- */
-function getAuditStatus(ratio) {
-    if (ratio < 0.5) {
-        return '⚠️ Low - Do more audits!';
-    } else if (ratio < 1.0) {
-        return '📊 Fair - Keep going!';
-    } else if (ratio < 1.5) {
-        return '✅ Good - Well balanced!';
-    } else {
-        return '🌟 Excellent - Great job!';
-    }
-}
-
-/**
- * Refresh profile data
- */
-async function refreshProfile() {
-    console.log('🔄 Refreshing profile data...');
-    await loadProfilePage();
-}
 
 // Export functions to window for global access
 window.loadProfilePage = loadProfilePage;
-window.refreshProfile = refreshProfile;
 
 console.log('📦 Page1 module loaded');

@@ -249,15 +249,7 @@ function hideLoading() {
     }
 }
 
-/**
- * Reload current page (useful after data updates)
- */
-function reloadCurrentPage() {
-    console.log('🔄 Reloading current page...');
-    const temp = currentPage;
-    currentPage = null; // Force reload
-    handleRoute();
-}
+
 
 // Export functions to window for global access
 window.navigateTo = navigateTo;
@@ -265,7 +257,6 @@ window.showApp = showApp;
 window.showLogin = showLogin;
 window.showLoading = showLoading;
 window.hideLoading = hideLoading;
-window.reloadCurrentPage = reloadCurrentPage;
 window.initRouter = initRouter;
 
 console.log('📦 Router module loaded');

@@ -136,29 +136,7 @@ function getToken() {
     return localStorage.getItem('jwt-token');
 }
 
-/**
- * Get user ID from JWT token
- * @returns {number|null} User ID or null
- */
-function getUserIdFromToken() {
-    const token = getToken();
 
-    if (!token) {
-        return null;
-    }
-
-    try {
-        // Decode JWT payload
-        const payload = JSON.parse(atob(token.split('.')[1]));
-
-        // JWT from this API contains user info
-        // Common fields: sub (subject/user ID), userId, user_id
-        return payload.sub || payload.userId || payload.user_id || null;
-    } catch (error) {
-        console.error('❌ Failed to decode token:', error);
-        return null;
-    }
-}
 
 /**
  * Initialize authentication system
@@ -240,6 +218,5 @@ window.login = login;
 window.logout = logout;
 window.isAuthenticated = isAuthenticated;
 window.getToken = getToken;
-window.getUserIdFromToken = getUserIdFromToken;
 
 console.log('📦 Auth module loaded');

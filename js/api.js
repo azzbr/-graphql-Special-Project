@@ -106,60 +106,9 @@ async function graphqlRequest(query, variables = {}) {
     }
 }
 
-/**
- * Batch multiple GraphQL requests (useful for complex pages)
- * @param {Array} requests - Array of {query, variables} objects
- * @returns {Promise<Array>} - Array of results
- */
-async function batchGraphqlRequests(requests) {
-    console.log(`📡 Making ${requests.length} batched GraphQL requests...`);
 
-    try {
-        showLoading();
 
-        // Execute all requests in parallel
-        const promises = requests.map(req =>
-            graphqlRequest(req.query, req.variables)
-        );
 
-        const results = await Promise.all(promises);
-
-        hideLoading();
-        console.log('✅ All batched requests completed');
-
-        return results;
-
-    } catch (error) {
-        hideLoading();
-        console.error('❌ Batch request failed:', error);
-        throw error;
-    }
-}
-
-/**
- * Test connection to GraphQL API
- * @returns {Promise<boolean>} - True if connection successful
- */
-async function testConnection() {
-    console.log('🧪 Testing GraphQL connection...');
-
-    const testQuery = `
-        query {
-            user {
-                id
-            }
-        }
-    `;
-
-    try {
-        await graphqlRequest(testQuery);
-        console.log('✅ Connection test successful');
-        return true;
-    } catch (error) {
-        console.error('❌ Connection test failed:', error);
-        return false;
-    }
-}
 
 /**
  * Handle API errors with user-friendly messages
@@ -183,45 +132,10 @@ function handleApiError(error) {
     }
 }
 
-/**
- * Retry a failed request
- * @param {Function} requestFn - Function that returns a Promise
- * @param {number} maxRetries - Maximum number of retries
- * @param {number} delay - Delay between retries in ms
- * @returns {Promise} - Result of successful request
- */
-async function retryRequest(requestFn, maxRetries = 3, delay = 1000) {
-    let lastError;
 
-    for (let i = 0; i < maxRetries; i++) {
-        try {
-            console.log(`🔄 Attempt ${i + 1}/${maxRetries}`);
-            return await requestFn();
-        } catch (error) {
-            lastError = error;
-
-            // Don't retry authentication errors
-            if (error.message.includes('Session expired') ||
-                error.message.includes('invalid-jwt')) {
-                throw error;
-            }
-
-            if (i < maxRetries - 1) {
-                console.log(`⏳ Retrying in ${delay}ms...`);
-                await new Promise(resolve => setTimeout(resolve, delay));
-                delay *= 2; // Exponential backoff
-            }
-        }
-    }
-
-    throw lastError;
-}
 
 // Export functions to window for global access
 window.graphqlRequest = graphqlRequest;
-window.batchGraphqlRequests = batchGraphqlRequests;
-window.testConnection = testConnection;
 window.handleApiError = handleApiError;
-window.retryRequest = retryRequest;
 
 console.log('📦 API module loaded');
