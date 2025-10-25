@@ -215,8 +215,13 @@ function createRadarChart(skills, containerId) {
         return;
     }
 
-    // Take top 5 skills
-    const topSkills = skills.slice(0, 5);
+    // Filter for specific skills: prog, go, front-end, back-end, html, js
+    const desiredSkills = ['skill_prog', 'skill_go', 'skill_front-end', 'skill_back-end', 'skill_html', 'skill_js'];
+
+    const topSkills = skills
+        .filter(skill => desiredSkills.includes(skill.type))
+        .sort((a, b) => desiredSkills.indexOf(a.type) - desiredSkills.indexOf(b.type)); // Keep desired order
+
     const maxValue = Math.max(...topSkills.map(s => s.amount));
 
     // Chart dimensions
